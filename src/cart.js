@@ -1,3 +1,5 @@
+import { getDiscount } from './discounts.js';
+
 /** Prices are in cents. */
 export function createCart() {
   return { items: [] };
@@ -15,4 +17,9 @@ export function addItem(cart, item) {
 
 export function getSubtotal(cart) {
   return cart.items.reduce((sum, { price, quantity }) => sum + price * quantity, 0);
+}
+
+export function getTotal(cart, code) {
+  const subtotal = getSubtotal(cart);
+  return subtotal - (code ? getDiscount(code, subtotal).amount : 0);
 }
