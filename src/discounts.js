@@ -7,5 +7,5 @@ export function getDiscount(code, subtotal) {
   const discount = CODES[code?.trim().toUpperCase()];
   if (!discount) return { amount: 0, reason: 'This code does not exist.' };
   if (subtotal < (discount.minimum ?? 0)) return { amount: 0, reason: 'The cart is below the minimum for this code.' };
-  return { amount: (subtotal * discount.percent) / 100 };
+  return { amount: Math.round((subtotal * discount.percent) / 100) };
 }

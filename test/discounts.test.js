@@ -12,3 +12,7 @@ test('takes the percentage of a valid code off the total', () => {
 test('gives no discount below the minimum of the code', () => {
   assert.equal(getDiscount('BEANS20', 4999).amount, 0);
 });
+
+test('rounds a discount to whole cents', () => {
+  assert.equal(getDiscount('WELCOME10', 1455).amount, 146);
+});
