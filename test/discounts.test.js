@@ -5,8 +5,8 @@ import { addItem, createCart, getTotal } from '../src/cart.js';
 import { getDiscount } from '../src/discounts.js';
 
 test('takes the percentage of a valid code off the total', () => {
-  const cart = addItem(createCart(), { id: 'filter', price: 2000 });
-  assert.equal(getTotal(cart, ' welcome10 '), 1800);
+  const cart = addItem(createCart(), { id: 'filter', price: 5000 });
+  assert.equal(getTotal(cart, ' welcome10 '), 4500);
 });
 
 test('gives no discount below the minimum of the code', () => {
